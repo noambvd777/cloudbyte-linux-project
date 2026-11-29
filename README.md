@@ -93,3 +93,34 @@ bash /host/verify-onboarding.sh
 # Vagrant
 bash /vagrant/verify-onboarding.sh
 ```
+## Section 4: Backup Automation
+
+`scripts/backup-shared.sh` archives `/shared` into a date-stamped `.tar.gz`
+in `/shared/backups`. It excludes the backup directory itself and uses a
+cleanup trap to remove a partial archive if the script is interrupted.
+
+`scripts/cleanup-backups.sh` removes old archives using `find -mtime +7`,
+which matches files last modified at least eight full days ago. Its
+`--preview` flag lists what would be removed without deleting anything.
+
+### Schedule
+
+Both jobs run from root's crontab using the VM's local time.
+
+| Script | Cron schedule | Runs at | Log file |
+| --- | --- | --- | --- |
+| `scripts/backup-shared.sh` | `0 2 * * *` | 02:00 daily | `/var/log/cloudbyte-backup.log` |
+| `scripts/cleanup-backups.sh` | `0 3 * * 0` | 03:00 on Sundays | `/var/log/cloudbyte-cleanup.log` |
+
+### Verification
+
+Run `verify-backup.sh` inside the VM to check the backup directory, archive
+contents, scripts, and cron configuration.
+
+```bash
+# Lima
+bash /host/verify-backup.sh
+
+# Vagrant
+bash /vagrant/verify-backup.sh
+```
