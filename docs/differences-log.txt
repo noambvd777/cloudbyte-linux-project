@@ -1,0 +1,61 @@
+CloudByte differences log: local VM vs EC2 deployment
+Author: noam van dien
+Drafted: 2026-12-01
+
+1. DEFAULT USER
+
+Observation: I log in to EC2 as ec2-user. The local VM uses
+vagrant on Vagrant or the configured local user on Lima.
+
+Implication: SCP uploads to EC2 as ec2-user. To place documents
+in /shared/company-docs, I staged them in /tmp and moved them
+with sudo.
+
+2. HOME DIRECTORY
+
+Observation: The EC2 login home is /home/ec2-user. The deployed
+project is in /home/ec2-user/cloud-course/linux-project.
+
+Implication: Root's crontab uses the full EC2 path to each
+script. The shared data is still under /shared.
+
+3. NO SHARED MOUNT
+
+Observation: The local VM can see the Mac's project through
+/vagrant on Vagrant or /host on Lima. EC2 has no equivalent mount.
+
+Implication: I used SCP to copy the documents, scripts, and
+CSV files from the Mac to EC2.
+
+4. TIME ZONE
+
+Observation: Cron interprets the schedule using the EC2 server's
+time zone.
+
+Implication: The backup runs at 02:00 server time. If the server
+uses UTC, that means 02:00 UTC, which may be a different hour
+on the local VM. Check the server's time zone with timedatectl.
+
+5. CRONIE DEFAULT STATE
+
+Observation: I had to install cronie on EC2, just as in the
+local VM backup exercise.
+
+Implication: Install cronie when rebuilding the server and verify
+that systemctl is-active crond returns active.
+
+6. OPERATING SYSTEM
+
+Observation: The EC2 login banner identifies the server as Amazon
+Linux 2023. The cronie package came from the amazonlinux repository.
+
+Implication: On this EC2 instance, install packages with dnf
+using the Amazon Linux repositories.
+
+7. SSH HOSTNAME
+
+Observation: The Mac connects using the alias cloudbyte-ec2.
+The EC2 prompt shows the instance's own hostname.
+
+Implication: Run commands that use the cloudbyte-ec2 alias from
+the Mac, where the alias is configured.

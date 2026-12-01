@@ -124,3 +124,14 @@ bash /host/verify-backup.sh
 # Vagrant
 bash /vagrant/verify-backup.sh
 ```
+## Section 6: EC2 Deployment
+
+Deployed CloudByte to Amazon Linux 2023 on EC2. Rebuilt the shared
+directories and four groups, created 12 users, and added kate and leo
+to both operations and admins. Copied the project files with SCP and
+configured backup and cleanup cron jobs using absolute EC2 paths.
+
+Files added:
+- `verify-ec2.sh` — verifies the deployment on EC2.
+- `data/cloudbyte-users.csv` — the 12-user onboarding roster.
+- `docs/differences-log.txt` — differences between the local VM and EC2.
