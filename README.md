@@ -135,3 +135,10 @@ Files added:
 - `verify-ec2.sh` — verifies the deployment on EC2.
 - `data/cloudbyte-users.csv` — the 12-user onboarding roster.
 - `docs/differences-log.txt` — differences between the local VM and EC2.
+## Section 7: Log Analysis Tools
+
+Built `log-generator.sh` to generate a synthetic application log at
+`/logs/cloudbyte-app.log`. Built `analyse-logs.sh` to count entries by
+severity, identify the busiest hour, and list all CRITICAL entries.
+The analyser saves timestamped reports under `/logs/reports/` and runs
+hourly via cron. Added `verify-logs.sh` to check the deployment on EC2.
