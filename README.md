@@ -142,3 +142,14 @@ Built `log-generator.sh` to generate a synthetic application log at
 severity, identify the busiest hour, and list all CRITICAL entries.
 The analyser saves timestamped reports under `/logs/reports/` and runs
 hourly via cron. Added `verify-logs.sh` to check the deployment on EC2.
+
+## Section 8: System Health Dashboard
+
+Built `system-health.sh` on the EC2 server. It captures uptime and load, memory,
+disk usage, the top processes by CPU, the status of `crond` and `sshd`, and
+logged-in users. It displays the report and saves a timestamped copy under
+`/logs/health-reports/`.
+
+The script flags root disk usage above 80%, zombie processes, and inactive
+monitored services. It archives old reports and runs every two hours from
+root's crontab. The `verify-health.sh` checklist passed all 14 checks on EC2.
