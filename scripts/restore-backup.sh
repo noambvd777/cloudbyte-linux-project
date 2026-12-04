@@ -1,5 +1,8 @@
 #!/bin/bash
 # CloudByte interactive backup restore.
+# Author: Noam Batat Van Dien
+# Created: 2026-12-04
+# Purpose: Restore a selected archive from /shared/backups.
 # Usage: sudo bash /host/scripts/restore-backup.sh
 
 set -eo pipefail

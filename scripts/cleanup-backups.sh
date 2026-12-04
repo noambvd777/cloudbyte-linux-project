@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eo pipefail
-
-# Author: cloudcourse
+# Author: Noam Batat Van Dien
+# Created: 2026-12-04
 # Purpose: Remove old backup archives from /shared/backups.
 # Usage: sudo bash scripts/cleanup-backups.sh
 #        sudo bash scripts/cleanup-backups.sh --preview

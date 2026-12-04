@@ -2,6 +2,7 @@
 # system-health.sh: snapshot CloudByte server health into a timestamped report.
 # Author:  Noam van dien
 # Created: 2026-12-03
+# Purpose: Report server health, flag alerts, and archive older reports.
 # Usage:   sudo bash system-health.sh
 
 set -eo pipefail

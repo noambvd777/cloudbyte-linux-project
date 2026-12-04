@@ -1,4 +1,6 @@
 #!/bin/bash
+# Author: Noam Batat Van Dien
+# Created: 2026-12-04
 # Purpose: Back up /shared to a dated archive under /shared/backups.
 # Usage: sudo bash backup-shared.sh
 

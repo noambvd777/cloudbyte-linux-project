@@ -2,6 +2,7 @@
 # log-generator.sh: simulate a CloudByte application log.
 # Author: noam van dien
 # Created: 2026-12-02
+# Purpose: Generate a synthetic CloudByte application log.
 # Usage: sudo bash log-generator.sh [count]
 
 set -eo pipefail

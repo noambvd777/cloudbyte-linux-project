@@ -1,10 +1,43 @@
-# CloudByte Solutions: Linux SysAdmin Project
+# CloudByte Solutions — Linux Server Administration
 
-A Linux system administration project, built first on a local VM
-and later deployed to AWS EC2. The scenario is CloudByte Solutions, a
-fictional 12-person startup that needs a properly configured multi-user
-Linux server: user accounts, group-based file access, automated backups,
-log analysis, and system health reporting.
+I built and operated a multi-user Linux server for CloudByte Solutions, a
+fictional 12-person startup. I developed the setup in a local Amazon Linux
+2023 VM and deployed it to AWS EC2. The server provides group-controlled shared
+storage and uses Bash and cron to automate user onboarding, backups, log
+analysis, and system health reporting.
+
+## Skills demonstrated
+
+- Linux user and group administration, least-privilege permissions, setgid, and sticky bits.
+- Bash automation for interactive and CSV onboarding, backup and recovery, log analysis, and health reporting.
+- Scheduled operations with cron, timestamped reports, and threshold-based alerts.
+- AWS EC2 deployment and remote administration with SSH and SCP, with verification scripts for each stage.
+
+## Repository layout
+
+```text
+cloudbyte-linux-project/
+├── README.md
+├── lima-al2023.yaml             # Local Amazon Linux 2023 VM configuration
+├── data/
+│   ├── cloudbyte-users.csv      # CloudByte user roster
+│   └── new-hires.csv            # Batch onboarding example
+├── docs/
+│   ├── aliases/                 # Shell aliases
+│   ├── differences-log.txt      # Local VM and EC2 differences
+│   ├── permissions-test-report.md
+│   ├── server-handbook.md
+│   └── server-setup-log.txt
+├── scripts/
+│   ├── onboard-user.sh          # Interactive and CSV user onboarding
+│   ├── backup-shared.sh         # Timestamped archives of /shared
+│   ├── cleanup-backups.sh       # Backup retention with a preview option
+│   ├── restore-backup.sh        # Restore files from a backup archive
+│   ├── log-generator.sh         # Generate synthetic application logs
+│   ├── analyse-logs.sh          # Count severities and report critical entries
+│   └── system-health.sh         # Collect server metrics and flag alerts
+└── verify-*.sh                  # Checks for the local VM and EC2 deliverables
+```
 
 ## Section 1: Server Foundations
 

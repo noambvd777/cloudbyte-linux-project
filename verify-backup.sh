@@ -1,6 +1,9 @@
 #!/bin/bash
 # verify-backup.sh: CloudByte Section 4 self-check
-
+# Author: Noam Batat Van Dien
+# Created: 2026-12-04
+# Purpose: Check the backup scripts, archives, and cron configuration.
+# Usage: bash verify-backup.sh
 # Vagrant default:
 # BACKUP_SCRIPT=/vagrant/scripts/backup-shared.sh
 # CLEANUP_SCRIPT=/vagrant/scripts/cleanup-backups.sh

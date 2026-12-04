@@ -1,6 +1,9 @@
 #!/bin/bash
 # verify-permissions.sh: CloudByte Section 2 self-check
-
+# Author: Noam Batat Van Dien
+# Created: 2026-12-04
+# Purpose: Check shared-directory permissions and access behavior.
+# Usage: bash verify-permissions.sh
 PASS=0
 FAIL=0
 

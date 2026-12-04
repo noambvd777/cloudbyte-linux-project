@@ -2,7 +2,8 @@
 # CloudByte Section 6 self-check. Run on EC2.
 # Author: noam van dien
 # Created: 2026-12-01
-
+# Purpose: Check the CloudByte deployment on EC2.
+# Usage: bash verify-ec2.sh
 REPO_DIR="${REPO_DIR:-$HOME/cloud-course/linux-project}"
 PASS=0
 FAIL=0

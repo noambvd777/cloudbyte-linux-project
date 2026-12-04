@@ -1,5 +1,9 @@
 #!/bin/bash
 # verify-onboarding.sh: CloudByte Section 3 self-check
+# Author: Noam Batat Van Dien
+# Created: 2026-12-04
+# Purpose: Check user onboarding, group membership, and repeat-run behavior.
+# Usage: bash verify-onboarding.sh
 # Adjust these two lines if your layout differs.
 # host default:
 SCRIPT=/host/scripts/onboard-user.sh
