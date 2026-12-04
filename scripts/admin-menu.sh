@@ -49,7 +49,13 @@ while true; do
 
     read -rp 'Choose: ' choice || break
     case "$choice" in
-        1) run_tool onboard-user.sh ;;
+        1)
+            read -rp 'Create a new user? [y/N] ' answer || break
+            case "$answer" in
+                [yY]|[yY][eE][sS]) run_tool onboard-user.sh ;;
+                *) printf '%s\n' 'Onboarding cancelled.' ;;
+            esac
+            ;;
         2) run_tool backup-shared.sh ;;
         3) run_tool cleanup-backups.sh --preview ;;
         4) run_tool log-generator.sh ;;
