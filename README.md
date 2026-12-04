@@ -35,6 +35,7 @@ cloudbyte-linux-project/
 │   ├── restore-backup.sh        # Restore files from a backup archive
 │   ├── log-generator.sh         # Generate synthetic application logs
 │   ├── analyse-logs.sh          # Count severities and report critical entries
+│   ├── admin-menu.sh            # Run the six CloudByte administration tools
 │   └── system-health.sh         # Collect server metrics and flag alerts
 └── verify-*.sh                  # Checks for the local VM and EC2 deliverables
 ```
@@ -186,3 +187,14 @@ logged-in users. It displays the report and saves a timestamped copy under
 The script flags root disk usage above 80%, zombie processes, and inactive
 monitored services. It archives old reports and runs every two hours from
 root's crontab. The `verify-health.sh` checklist passed all 14 checks on EC2.
+
+## Section 9: Integration & Polish
+
+Built `scripts/admin-menu.sh` on EC2 to run six CloudByte tools from one
+interactive menu: onboarding, backups, cleanup preview, log generation,
+log analysis, and system health reporting.
+
+The menu locates its tools relative to its own file, checks for root
+privileges before dispatch, and returns to the prompt when a tool is
+missing or fails. Backup cleanup runs in preview mode. The menu passed
+all eight checks in `verify-menu.sh` on EC2.
